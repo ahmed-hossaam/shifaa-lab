@@ -199,6 +199,7 @@ const offers = [
 async function main() {
   const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@example.com").toLowerCase();
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || "ChangeMe123!";
+  const receptionistPassword = process.env.SEED_RECEPTIONIST_PASSWORD || "Reception123!";
   const patientEmail = (process.env.SEED_PATIENT_EMAIL || "patient@example.com").toLowerCase();
   const patientPassword = (process.env.SEED_PATIENT_PASSWORD || "Patient123!");
 
@@ -234,7 +235,7 @@ async function main() {
       email: "reception@example.com",
       name: "موظف الاستقبال",
       role: "RECEPTIONIST",
-      passwordHash: await bcrypt.hash("Reception123!", 10),
+      passwordHash: await bcrypt.hash(receptionistPassword, 10),
     },
   });
 

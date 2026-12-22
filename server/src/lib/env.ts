@@ -12,6 +12,7 @@ const schema = z
     REPORT_STORAGE: z.enum(["local", "vercel-blob"]).default("local"),
     SEED_ADMIN_EMAIL: z.string().email().default("admin@example.com"),
     SEED_ADMIN_PASSWORD: z.string().min(8).default("ChangeMe123!"),
+    SEED_RECEPTIONIST_PASSWORD: z.string().min(8).default("Reception123!"),
   })
   .superRefine((value, ctx) => {
     if (value.NODE_ENV === "production") {
@@ -27,6 +28,13 @@ const schema = z
           code: z.ZodIssueCode.custom,
           path: ["SEED_ADMIN_PASSWORD"],
           message: "Set a unique admin password before running in production.",
+        });
+      }
+      if (value.SEED_RECEPTIONIST_PASSWORD === "Reception123!") {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["SEED_RECEPTIONIST_PASSWORD"],
+          message: "Set a unique receptionist password before running in production.",
         });
       }
     }
