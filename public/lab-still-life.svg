@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 650" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">أدوات مختبر شفاء لاب</title>
+  <desc id="desc">رسم توضيحي لأنابيب عينات ومعدات مختبر مرتبة على طاولة بلون أخضر هادئ.</desc>
+  <rect width="820" height="650" rx="28" fill="#E7ECE5"/>
+  <path d="M0 493h820v129a28 28 0 0 1-28 28H28a28 28 0 0 1-28-28V493Z" fill="#D8DFD7"/>
+  <path d="M0 493h820" stroke="#C2CDC2" stroke-width="2"/>
+  <path d="M92 130h636v294H92z" fill="#E1E7DF"/>
+  <path d="M113 151h278v250H113z" fill="#F0F1EA"/>
+  <path d="M414 151h293v250H414z" fill="#D6DED6"/>
+  <path d="M126 164h250v224H126z" fill="#E6E9E1"/>
+  <path d="M133 171h236v209H133z" fill="#E2E9E3"/>
+  <path d="m133 323 236-152v209H133V323Z" fill="#EDF0E9"/>
+  <path d="M147 365h216" stroke="#CAD5CC" stroke-width="3"/>
+  <path d="M147 180h216" stroke="#F5F4ED" stroke-width="4"/>
+  <path d="M430 168h259v216H430z" fill="#E3E8E0"/>
+  <path d="M449 185h221v177H449z" fill="#E8EBE3"/>
+  <path d="M463 202h90v144h-90z" fill="#E0E6DD"/>
+  <path d="M570 202h84v144h-84z" fill="#E0E6DD"/>
+  <path d="M492 178v185M610 178v185" stroke="#D1D9D0" stroke-width="2"/>
+  <path d="M100 490h614" stroke="#B9C7BD" stroke-width="5"/>
+  <path d="M144 454h251l-19 41H161l-17-41Z" fill="#A93438"/>
+  <path d="M161 495h217v18H161z" fill="#84282E"/>
+  <path d="M184 449h45V286h-45z" fill="#FBFAF5" stroke="#AAB8AE" stroke-width="3"/>
+  <path d="M184 348h45v101h-45z" fill="#B65352"/>
+  <path d="M180 279h53v18h-53z" fill="#A93438"/>
+  <path d="M194 309h25v3h-25zM194 319h25v3h-25z" fill="#D9DED6"/>
+  <path d="M258 449h45V260h-45z" fill="#FBFAF5" stroke="#AAB8AE" stroke-width="3"/>
+  <path d="M258 337h45v112h-45z" fill="#7C9581"/>
+  <path d="M254 253h53v18h-53z" fill="#6E8274"/>
+  <path d="M268 287h25v3h-25zM268 297h25v3h-25z" fill="#D9DED6"/>
+  <path d="M330 449h45V303h-45z" fill="#FBFAF5" stroke="#AAB8AE" stroke-width="3"/>
+  <path d="M330 369h45v80h-45z" fill="#D0A45E"/>
+  <path d="M326 296h53v18h-53z" fill="#967544"/>
+  <path d="M340 327h25v3h-25zM340 337h25v3h-25z" fill="#D9DED6"/>
+  <path d="M476 472h105" stroke="#F7F4EA" stroke-width="9" stroke-linecap="round"/>
+  <path d="M489 455v-69h19v69m41 0v-96h19v96" stroke="#6D8173" stroke-width="5" stroke-linecap="round"/>
+  <path d="M493 413h11m41-25h11" stroke="#A93438" stroke-width="5"/>
+  <path d="M605 483h61" stroke="#A7B7AA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M616 465v-70h39v70" fill="#F3F1E8" stroke="#A7B7AA" stroke-width="3"/>
+  <path d="M616 437h39v28h-39z" fill="#A93438"/>
+  <path d="M81 513h662" stroke="#C4CEC5" stroke-width="2"/>
+</svg>

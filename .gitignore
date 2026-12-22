@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+build_out.txt
+server/build_out.txt
+_app_part*.txt
+_fix_admin.cjs
+server/uploads/
+server/dev.db
+server/prisma/dev.db

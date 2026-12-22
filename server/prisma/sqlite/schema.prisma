@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../dev.db"
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  RECEPTIONIST
+  TECHNICIAN
+  REVIEWER
+}
+
+enum BookingStatus {
+  NEW
+  UNDER_REVIEW
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum OrderStatus {
+  CREATED
+  SAMPLE_PENDING
+  IN_PROCESS
+  RESULTS_READY
+  APPROVED
+  RELEASED
+  CANCELLED
+}
+
+enum SampleStatus {
+  REGISTERED
+  COLLECTED
+  RECEIVED
+  PROCESSING
+  COMPLETED
+  REJECTED
+  RECOLLECTION_REQUIRED
+}
+
+enum ResultStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  RELEASED
+}
+
+enum NotificationType {
+  BOOKING_CONFIRMATION
+  BOOKING_STATUS
+  RESULT_AVAILABLE
+  GENERAL
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  auditLogs    AuditLog[] @relation("AuditActor")
+  approvals    Result[]    @relation("ResultApprover")
+  notifications Notification[]
+}
+
+model Patient {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  passwordHash String?
+  name      String
+  phone     String
+  nationalId String?
+  dateOfBirth DateTime?
+  gender    String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  bookings  Booking[]
+  orders    LabOrder[]
+  results   Result[]
+  notifications Notification[]
+}
+
+model Branch {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  phone     String
+  hours     String
+  services  String   @default("[]") // JSON string array of available services
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  bookings  Booking[]
+  orders    LabOrder[]
+  testAvailability TestBranch[]
+}
+
+model Test {
+  id          String   @id @default(cuid())
+  code        String?  @unique
+  name        String
+  category    String
+  description String
+  price       Int
+  prep        String
+  fasting     String
+  duration    String
+  specimen    String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bookingItems BookingItem[]
+  orderItems   OrderItem[]
+  branches     TestBranch[]
+}
+
+model TestBranch {
+  testId   String
+  branchId String
+  test     Test   @relation(fields: [testId], references: [id], onDelete: Cascade)
+  branch   Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  @@id([testId, branchId])
+}
+
+model Offer {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Int
+  includes    String   // JSON string array
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bookingItems BookingItem[]
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  reference   String        @unique
+  patientId   String?
+  patient     Patient?      @relation(fields: [patientId], references: [id])
+  patientName String
+  phone       String
+  email       String?
+  branchId    String
+  branch      Branch        @relation(fields: [branchId], references: [id])
+  date        DateTime
+  timeSlot    String
+  status      BookingStatus @default(NEW)
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  items       BookingItem[]
+  order       LabOrder?
+  notifications Notification[]
+}
+
+model BookingItem {
+  id        String  @id @default(cuid())
+  bookingId String
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  testId    String?
+  test      Test?   @relation(fields: [testId], references: [id])
+  offerId   String?
+  offer     Offer?  @relation(fields: [offerId], references: [id])
+  name      String
+  price     Int
+}
+
+model LabOrder {
+  id         String      @id @default(cuid())
+  orderNumber String     @unique
+  bookingId  String?     @unique
+  booking    Booking?    @relation(fields: [bookingId], references: [id])
+  patientId  String
+  patient    Patient     @relation(fields: [patientId], references: [id])
+  branchId   String
+  branch     Branch      @relation(fields: [branchId], references: [id])
+  status     OrderStatus @default(CREATED)
+  notes      String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  items      OrderItem[]
+  samples    Sample[]
+  results    Result[]
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     LabOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  testId    String?
+  test      Test?    @relation(fields: [testId], references: [id])
+  name      String
+  price     Int
+}
+
+model Sample {
+  id          String       @id @default(cuid())
+  sampleCode  String       @unique
+  orderId     String
+  order       LabOrder     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  specimenType String
+  status      SampleStatus @default(REGISTERED)
+  collectedAt DateTime?
+  receivedAt  DateTime?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Result {
+  id          String       @id @default(cuid())
+  resultCode  String       @unique
+  orderId     String
+  order       LabOrder     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  patientId   String
+  patient     Patient      @relation(fields: [patientId], references: [id])
+  status      ResultStatus @default(DRAFT)
+  approvedAt  DateTime?
+  approvedById String?
+  approvedBy  User?        @relation("ResultApprover", fields: [approvedById], references: [id])
+  releasedAt  DateTime?
+  reportFile  String?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  items       ResultItem[]
+}
+
+model ResultItem {
+  id         String @id @default(cuid())
+  resultId   String
+  result     Result @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  testName   String
+  value      String
+  unit       String?
+  referenceRange String?
+  flag       String?
+  status     String?
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  type      NotificationType
+  channel   String           @default("IN_APP")
+  recipient String
+  message   String
+  status    String           @default("SIMULATED")
+  patientId String?
+  patient   Patient?         @relation(fields: [patientId], references: [id])
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id])
+  bookingId String?
+  booking   Booking?         @relation(fields: [bookingId], references: [id])
+  createdAt DateTime         @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  message   String
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation("AuditActor", fields: [actorId], references: [id])
+  actorRole String?
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+}

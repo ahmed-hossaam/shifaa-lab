@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">رمز شفاء لاب: قارورة عينة</title>
+  <rect width="64" height="64" rx="17" fill="#26372E"/>
+  <path d="M25 14h14M28 14v13.2L18.8 43a4.3 4.3 0 0 0 3.7 6.4h19a4.3 4.3 0 0 0 3.7-6.4L36 27.2V14" stroke="#F3EEE4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.1 39.1h17.8l4.3 7.2a2.1 2.1 0 0 1-1.8 3.1H20.6a2.1 2.1 0 0 1-1.8-3.1l4.3-7.2Z" fill="#B95556"/>
+  <path d="M23.4 39.1c3.2-2.1 5.6 1.8 8.7 0 3.2-2.1 5.8 1.8 8.9 0" stroke="#E8C79C" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="25" cy="9.5" r="2" fill="#D5A978"/>
+  <circle cx="32" cy="7.5" r="2.5" fill="#D5A978"/>
+  <circle cx="39" cy="9.5" r="2" fill="#D5A978"/>
+  <path d="M32 17v4" stroke="#D5A978" stroke-width="2" stroke-linecap="round"/>
+</svg>
