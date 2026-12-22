@@ -219,7 +219,7 @@ async function main() {
 
   await prisma.user.upsert({
     where: { email: adminEmail },
-    update: {},
+    update: { passwordHash: await bcrypt.hash(adminPassword, 10) },
     create: {
       email: adminEmail,
       name: "مدير المختبر",
@@ -230,7 +230,7 @@ async function main() {
 
   await prisma.user.upsert({
     where: { email: "reception@example.com" },
-    update: {},
+    update: { passwordHash: await bcrypt.hash(receptionistPassword, 10) },
     create: {
       email: "reception@example.com",
       name: "موظف الاستقبال",
